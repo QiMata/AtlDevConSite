@@ -3,19 +3,20 @@
   "eventDate": "2026-05-30T12:30:00Z",
   "nextEvent": {
     "year": 2027,
-    "dateText": "Spring 2027 — Date & Venue Coming Soon",
-    "countdownDate": ""
+    "dateText": "April 24, 2027 · Kennesaw State University, Marietta Campus",
+    "countdownDate": "2027-04-24T12:30:00Z",
+    "sessionizeUrl": "https://sessionize.com/atlanta-cloudai-conference-2027"
   },
   "contactEmail": "atlcloudconf@gmail.com",
   "googleApiKey": "",
   "location": {
-    "name": "FCS Innovation Academy",
+    "name": "Kennesaw State University, Marietta Campus",
     "address": {
-      "street": "125 Milton Ave",
-      "city": "Alpharetta",
+      "street": "1100 South Marietta Pkwy",
+      "city": "Marietta",
       "state": "GA",
-      "postalCode": "30009",
-      "googleMapUrl": "https://maps.google.com/?q=125+Milton+Ave,+Alpharetta,+GA+30009"
+      "postalCode": "30060",
+      "googleMapUrl": "https://maps.google.com/?q=1100+South+Marietta+Pkwy,+Marietta,+GA+30060"
     }
   },
   "callForSpeakers": {

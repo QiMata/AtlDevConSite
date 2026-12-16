@@ -17,14 +17,14 @@
                 <h2 class="date">
                    <span>{{ site.nextEvent.dateText }}</span>
                 </h2>
-                {# COUNTDOWN: Restore once a date is confirmed. Set site.nextEvent.countdownDate (e.g. 2027-04-24T12:30:00Z) in _data/site.json. #}
+                
                 {% if site.nextEvent.countdownDate %}
                 <div class="circular-countdown-area">
                   <div id="circular-countdown" data-date="{{ site.nextEvent.countdownDate | formatISO("P") }}" ></div>
                 </div>
                 {% endif %}
                 <p class="banner-cta">
-                  <a href="#help-find-venue" class="btn btn-primary-site lgx-scroll">Help Us Find a Venue</a>
+                  <a href="{{ site.nextEvent.sessionizeUrl }}" target="_blank" rel="noopener" class="btn btn-primary-site">Submit a Talk</a>
                   <a href="#become-sponsor" class="btn btn-outline-site lgx-scroll">Become a Sponsor</a>
                 </p>
               </div>
