@@ -20,7 +20,7 @@
             </div>
           </div>
         </div>
-        <div class="partner-row">
+        <div class="partner-row" role="region" aria-label="Community partners. Swipe sideways to see more." tabindex="0">
           {%- for p in partners %}
           <a class="partner-tile" href="{{ p.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ p.name }} (opens in a new tab)"><img src="/assets/img/partners/{{ p.src }}" alt="{{ p.name }}" loading="lazy"/></a>
           {%- endfor %}

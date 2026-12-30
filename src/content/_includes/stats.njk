@@ -1,16 +1,16 @@
-{#- SAMPLE NUMBERS: replace n / suffix / label with real figures before launch. -#}
+{#- Attendees, speakers and team are real figures. Figures are real; update as they grow. -#}
 {%- set stats = [
-  { n: 300, suffix: "+", label: "Attendees",          photo: "attendees-01.jpg", pos: "50% 55%", bg: "#0EA5D9", shadow: "#15112F",    ink: "#111", tilt: -3 },
-  { n: 30,  suffix: "+", label: "Speakers",           photo: "speaker-01.jpg", pos: "30% 55%", bg: "#b9a7ff", shadow: "#15112F",    ink: "#111", tilt: 2 },
-  { n: 6,   suffix: "+", label: "Workshops",          photo: "conference-2026-05.jpg", bg: "#2a1f5c", shadow: "#0EA5D9", ink: "#fff", tilt: -2 },
-  { n: 20,  suffix: "+", label: "The Team",           photo: "conference-2026-07.jpg", pos: "50% 45%", bg: "#4fb8ac", shadow: "#15112F",    ink: "#111", tilt: 3 }
+  { n: 860, suffix: "+", label: "Attendees",          photo: "attendees-01.jpg", pos: "50% 55%", bg: "#0EA5D9", shadow: "#15112F",    ink: "#111", tilt: -3 },
+  { n: 350, suffix: "+", label: "Speakers",           photo: "speaker-01.jpg", pos: "30% 55%", bg: "#b9a7ff", shadow: "#15112F",    ink: "#111", tilt: 2 },
+  { n: 30,  suffix: "+", label: "Sponsors",           photo: "sponsors-collage.jpg", color: true, bg: "#2a1f5c", shadow: "#0EA5D9", ink: "#fff", tilt: -2 },
+  { n: 50,  suffix: "+", label: "Volunteers & Organizers", photo: "conference-2026-07.jpg", pos: "50% 45%", bg: "#4fb8ac", shadow: "#15112F",    ink: "#111", tilt: 3 }
 ] -%}
 <!--STATS CARDS-->
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
 <section class="stat-cards" aria-label="Conference by the numbers">
   <div class="stat-row">
     {%- for s in stats %}
-    <div class="stat-card" style="--bg:{{ s.bg }};--sh:{{ s.shadow }};--ink:{{ s.ink }};--tilt:{{ s.tilt }}deg">
+    <div class="stat-card{% if s.color %} stat-color{% endif %}" style="--bg:{{ s.bg }};--sh:{{ s.shadow }};--ink:{{ s.ink }};--tilt:{{ s.tilt }}deg">
       <img src="/assets/img/highlights/{{ s.photo }}" alt="" loading="lazy"{% if s.pos %} style="object-position:{{ s.pos }}"{% endif %}/>
       <div class="stat-num"><span data-count="{{ s.n }}">{{ s.n }}</span>{{ s.suffix }}</div>
       <div class="stat-label">{{ s.label }}</div>

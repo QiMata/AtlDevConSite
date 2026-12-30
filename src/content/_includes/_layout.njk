@@ -129,5 +129,20 @@
     <!-- CUSTOM SCRIPT  -->
     <script src="/assets/js/custom.script.js"></script>
 
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5l-7 7m7-7l7 7M12 5v15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+    </button>
+    <script>
+    (function(){
+      var b=document.getElementById('back-to-top');if(!b)return;
+      var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function sync(){b.hidden=window.pageYOffset<600}
+      window.addEventListener('scroll',sync,{passive:true});sync();
+      b.addEventListener('click',function(){
+        window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+        var m=document.getElementById('main');if(m){m.focus({preventScroll:true})}
+      });
+    })();
+    </script>
   </body>
 </html>

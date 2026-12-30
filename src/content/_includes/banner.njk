@@ -2,12 +2,9 @@
 <section>
   <div class="lgx-banner lgx-banner-gradient bg-devcon hero-slides">
     <div class="hero-slideshow" aria-hidden="true">
-      <span style="background-image:url('/assets/img/carousel/carousel-1.jpg')"></span>
-      <span style="background-image:url('/assets/img/carousel/carousel-3.jpg')"></span>
-      <span style="background-image:url('/assets/img/carousel/carousel-5.jpg')"></span>
+      <span style="background-image:url('/assets/img/hero.jpg')"></span>
     </div>
     {% include "skyline.njk" %}
-    <button type="button" class="hero-pause" aria-pressed="false">Pause slideshow</button>
     <div class="lgx-banner-style bg-transparent">
       <div class="lgx-inner bg-transparent">
         <div class="container">
@@ -40,15 +37,4 @@
     </div>
   </div>
 </section>
-<script>
-(function(){
-  var b=document.querySelector('.hero-pause'),h=document.querySelector('.hero-slides');
-  if(!b||!h)return;
-  b.addEventListener('click',function(){
-    var p=h.classList.toggle('slides-paused');
-    b.setAttribute('aria-pressed',p);
-    b.textContent=p?'Play slideshow':'Pause slideshow';
-  });
-})();
-</script>
 <!--BANNER END-->
