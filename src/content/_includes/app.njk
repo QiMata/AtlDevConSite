@@ -1,54 +1,29 @@
-<!--SPONSORED-->
+<!--APPS-->
+{%- set apps = [
+  { title: "Web App", sub: "Any browser", img: "webapp.png", alt: "QR code for the web app", url: "https://adc-prod-ui.mangograss-1be967f7.eastus2.azurecontainerapps.io/", cta: "Open the web app", text: "Open the conference site on any phone or laptop. Nothing to install.", bg: "#0EA5D9" },
+  { title: "Android", sub: "Google Play", img: "android.png", alt: "QR code for the Android app on Google Play", url: "https://play.google.com/store/apps/details?id=ivanball.AtlDevCon", cta: "Get it on Google Play", text: "Download from Google Play for the full native app experience.", bg: "#b9a7ff" },
+  { title: "iPhone & iPad", sub: "App Store", img: "apple.png", alt: "QR code for the iPhone and iPad app on the App Store", url: "https://apps.apple.com/us/app/atldevcon/id6753729335", cta: "Get it on the App Store", text: "Get it on the App Store for iPhone and iPad.", bg: "#4fb8ac" }
+] -%}
 <section>
-  <div id="lgx-mobile-app" class="lgx-sponsors">
-    <div class="lgx-inner">
-      <div class="container">
-        <div class="row">
-          <div class="col-xs-12 text-center">
-            <div class="lgx-heading-area">
-              <h2 class="lgx-heading">
-                <span class="back-heading">
-                  <i class="fa fa-life-ring" aria-hidden="true"></i>
-                </span>
-                <span class="heading">Get the AtlDevCon App</span>
-              </h2>
-              <p class="text">Your official conference app — scan a code with your phone camera to get started</p>
-            </div>
-            <div class="row" style="margin-bottom: 40px;">
-              <div class="col-md-4 col-sm-12 text-center" style="margin-bottom: 20px;">
-                <div style="background: white; padding: 20px; border-radius: 8px; display: inline-block;">
-                  <h4 style="color: #2c7873; margin-bottom: 15px;"><a href="https://adc-prod-ui.mangograss-1be967f7.eastus2.azurecontainerapps.io/" target="_blank" style="color: #2c7873; text-decoration: none;">Web App</a><br><small>Any browser</small></h4>
-                  <a href="https://adc-prod-ui.mangograss-1be967f7.eastus2.azurecontainerapps.io/" target="_blank">
-                    <img src="/assets/img/webapp.png" alt="Web App QR Code" style="width: 200px; height: 200px;">
-                  </a>
-                  <p style="margin-top: 15px; color: #666;">Open the conference site in any phone or laptop browser — nothing to install.</p>
-                </div>
-              </div>
-              <div class="col-md-4 col-sm-12 text-center" style="margin-bottom: 20px;">
-                <div style="background: white; padding: 20px; border-radius: 8px; display: inline-block;">
-                  <h4 style="color: #2c7873; margin-bottom: 15px;"><a href="https://play.google.com/store/apps/details?id=ivanball.AtlDevCon" target="_blank" style="color: #2c7873; text-decoration: none;">Android</a><br><small>Google Play</small></h4>
-                  <a href="https://play.google.com/store/apps/details?id=ivanball.AtlDevCon" target="_blank">
-                    <img src="/assets/img/android.png" alt="Android App QR Code" style="width: 200px; height: 200px;">
-                  </a>
-                  <p style="margin-top: 15px; color: #666;">Download from Google Play for the full native app experience.</p>
-                </div>
-              </div>
-              <div class="col-md-4 col-sm-12 text-center" style="margin-bottom: 20px;">
-                <div style="background: white; padding: 20px; border-radius: 8px; display: inline-block;">
-                  <h4 style="color: #2c7873; margin-bottom: 15px;"><a href="https://apps.apple.com/us/app/atldevcon/id6753729335" target="_blank" style="color: #2c7873; text-decoration: none;">iPhone & iPad</a><br><small>App Store</small></h4>
-                  <a href="https://apps.apple.com/us/app/atldevcon/id6753729335" target="_blank">
-                    <img src="/assets/img/apple.png" alt="iOS App QR Code" style="width: 200px; height: 200px;">
-                  </a>
-                  <p style="margin-top: 15px; color: #666;">Get it on the App Store for iPhone and iPad.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+  <div id="lgx-mobile-app" class="app-section">
+    <div class="container">
+      <div class="app-head text-center">
+        <span class="app-eyebrow">Official app</span>
+        <h2>Get the conference app</h2>
+        <p>Scan a code with your phone camera to get started. In the app stores it&rsquo;s listed as &ldquo;AtlDevCon&rdquo;.</p>
       </div>
-      <!--//container-->
+      <div class="app-grid">
+        {%- for a in apps %}
+        <div class="app-card" style="--bg:{{ a.bg }}">
+          <h3>{{ a.title }}</h3>
+          <span class="app-sub">{{ a.sub }}</span>
+          <a class="app-qr" href="{{ a.url }}" target="_blank" rel="noopener" aria-label="{{ a.cta }} (opens in a new tab)"><img src="/assets/img/{{ a.img }}" alt="{{ a.alt }}" loading="lazy"/></a>
+          <p>{{ a.text }}</p>
+          <a class="app-btn" href="{{ a.url }}" target="_blank" rel="noopener">{{ a.cta }}<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+        {%- endfor %}
+      </div>
     </div>
-    <!--//lgx-inner-->
   </div>
 </section>
-<!--SPONSORED END-->
+<!--APPS END-->

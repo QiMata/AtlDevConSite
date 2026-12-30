@@ -41,30 +41,28 @@
             </div>
           </div> #}
           <div class="col-sm-12">
-            <div class="lgx-about-text">
-              <h4 class="hi-text">The Cloud + AI Conference is a community focused event by and for the cloud community.</h4>
-              <p class="text">The Atlanta Cloud + AI Conference draws upon the expertise of local and regional administrators, architects, and experts who come together to share their real-world experiences, lessons learned, best practices, and general knowledge with other interested individuals.</p>
-              <ul class="col-xs-12 col-sm-6">
-                <li>AI Applications &amp; Intelligent Systems</li>
-                <li>AI Infrastructure &amp; Model Operations</li>
-                <li>Data Platforms for AI</li>
-                <li>Cloud Native Architecture</li>
-                <li>Kubernetes &amp; Workload Orchestration</li>
-                <li>Serverless &amp; Event Platforms</li>
-              </ul>
-              <ul class="col-xs-12 col-sm-6">
-                <li>Cloud Infrastructure &amp; IaC</li>
-                <li>Observability, Reliability &amp; SRE</li>
-                <li>Security, Identity &amp; AI Safety</li>
-                <li>Multi-Cloud, Edge &amp; Hybrid Systems</li>
-                <li>Professional Development &amp; Soft Skills</li>
-                <li>Cloud &amp; AI Foundations (Student / Beginner)</li>
-              </ul>
-
-              {# <a class="lgx-btn lgx-btn-brand lgx-btn-big" href="#">
-                <span>Buy Ticket</span></a>
-              <a class="lgx-btn lgx-btn-big" href="#">
-                <span>Read More</span></a> #}
+            <div class="about-intro">
+              <h3 class="about-lead">A community-focused event by and for the cloud community.</h3>
+              <p class="about-text">The Atlanta Cloud + AI Conference draws upon the expertise of local and regional administrators, architects, and experts who come together to share their real-world experiences, lessons learned, best practices, and general knowledge with other interested individuals.</p>
+            </div>
+            {%- set tracks = [
+              { name: "AI", color: "#b9a7ff", items: ["AI Applications & Intelligent Systems", "AI Infrastructure & Model Operations", "Data Platforms for AI"] },
+              { name: "Cloud Native", color: "#0EA5D9", items: ["Cloud Native Architecture", "Kubernetes & Workload Orchestration", "Serverless & Event Platforms"] },
+              { name: "Infrastructure & Reliability", color: "#4fb8ac", items: ["Cloud Infrastructure & IaC", "Observability, Reliability & SRE", "Security, Identity & AI Safety"] },
+              { name: "Systems & Growth", color: "#a6e3d9", items: ["Multi-Cloud, Edge & Hybrid Systems", "Professional Development & Soft Skills", "Cloud & AI Foundations (Student / Beginner)"] }
+            ] -%}
+            <h3 class="about-topics-title">What we cover</h3>
+            <div class="track-grid">
+              {%- for t in tracks %}
+              <div class="track" style="--bg:{{ t.color }}">
+                <h4 class="track-name">{{ t.name }}</h4>
+                <ul>
+                  {%- for i in t.items %}
+                  <li>{{ i }}</li>
+                  {%- endfor %}
+                </ul>
+              </div>
+              {%- endfor %}
             </div>
           </div>
           <!--//.ROW-->

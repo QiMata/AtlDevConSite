@@ -3,7 +3,7 @@
   <head>
     <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <!-- The above 3 meta tags *must* come first in the head -->
 
     <!-- SITE TITLE -->
@@ -76,6 +76,7 @@
 
   </head>
   <body class="{{ template }}">
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     {% include "announcement.njk" %} 
 
@@ -88,7 +89,9 @@
       <!-- ***  ADD YOUR SITE CONTENT HERE *** -->
       {% include "header.njk" %}
 
+      <main id="main" tabindex="-1">
       {{ content | safe }}
+      </main>
 
       {% include "footer.njk" %}
 

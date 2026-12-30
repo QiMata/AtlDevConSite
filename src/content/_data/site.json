@@ -10,13 +10,13 @@
   "contactEmail": "atlcloudconf@gmail.com",
   "googleApiKey": "",
   "location": {
-    "name": "Kennesaw State University, Marietta Campus",
+    "name": "Kennesaw State University, Marietta Campus – Building Q",
     "address": {
-      "street": "1100 South Marietta Pkwy",
+      "street": "840 Polytechnic Lane",
       "city": "Marietta",
       "state": "GA",
       "postalCode": "30060",
-      "googleMapUrl": "https://maps.google.com/?q=1100+South+Marietta+Pkwy,+Marietta,+GA+30060"
+      "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=840+Polytechnic+Lane,+Marietta,+GA+30060"
     }
   },
   "callForSpeakers": {

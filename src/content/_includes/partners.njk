@@ -1,0 +1,32 @@
+<!--COMMUNITY PARTNERS-->
+{%- set partners = [
+  { name: "Her Tech", src: "her-tech.png", url: "https://www.hertechcommunity.com" },
+  { name: "Microsoft Azure Community User Group", src: "microsoft-azure-community-ug.jpg", url: "https://www.meetup.com/microsoft-azure-community/" },
+  { name: "Azure & AI Show", src: "azure-and-ai-show.jpg", url: "https://www.linkedin.com/company/the-azure-and-ai-show/" },
+  { name: "Nashville Azure Users Group", src: "nashville-azure-users-group.png", url: "https://meetup.com/the-nashville-microsoft-azure-users-group" },
+  { name: "AI Community Conference", src: "ai-community-conference.jpg", url: "https://aicoevents.org" }
+] -%}
+<section>
+  <div id="community-partners" class="community-partners">
+    <div class="lgx-inner">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12 text-center">
+            <div class="lgx-heading-area">
+              <h2 class="lgx-heading">
+                <span class="back-heading"><i class="fa fa-users" aria-hidden="true"></i></span>
+                <span class="heading">Community Partners</span>
+              </h2>
+            </div>
+          </div>
+        </div>
+        <div class="partner-row">
+          {%- for p in partners %}
+          <a class="partner-tile" href="{{ p.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ p.name }} (opens in a new tab)"><img src="/assets/img/partners/{{ p.src }}" alt="{{ p.name }}" loading="lazy"/></a>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--COMMUNITY PARTNERS END-->

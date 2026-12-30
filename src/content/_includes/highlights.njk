@@ -1,6 +1,10 @@
 <!--2026 HIGHLIGHTS-->
+{%- set sets = [
+  { id: "conf", label: "2026 Conference", sub: "May 30, 2026 in Alpharetta.", prefix: "conference-2026-", count: 7, alt: "Photo from the May 30, 2026 conference" },
+  { id: "holiday", label: "Holiday Meetup", sub: "Our December ugly-sweater get-together.", prefix: "holiday-meetup-", count: 15, alt: "Photo from the holiday meetup" }
+] -%}
 <section>
-  <div id="lgx-highlights-2026" class="lgx-photo-gallery">
+  <div id="lgx-highlights-2026" class="lgx-photo-gallery hl">
     <div class="lgx-inner">
       <div class="container">
         <div class="row">
@@ -10,35 +14,77 @@
                 <span class="back-heading"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
                 <span class="heading">2026 Highlights</span>
               </h2>
-              <p class="text">May 30, 2026 in Alpharetta.</p>
+            </div>
+            <div class="hl-tabs" role="tablist">
+              {%- for s in sets %}
+              <button type="button" class="hl-tab" role="tab" id="hl-tab-{{ s.id }}" aria-controls="hl-{{ s.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ s.label }}</button>
+              {%- endfor %}
             </div>
           </div>
         </div>
-        <div class="row highlights-photos">
-          {# PHOTOS: Swap these for the best photos from May 30, 2026 (add files to assets/img/highlights/ and update src/alt/caption). #}
-          {% set photos = [
-            { src: "carousel-1.jpg", alt: "Attendees at the conference", caption: "Packed rooms" },
-            { src: "carousel-3.jpg", alt: "A speaker presenting", caption: "Great sessions" },
-            { src: "carousel-5.jpg", alt: "Attendees talking between sessions", caption: "Hallway conversations" }
-          ] %}
-          {% for photo in photos %}
-          <div class="col-xs-12 col-sm-6 col-md-4">
-            <figure class="highlight">
-              <img src="/assets/img/carousel/{{ photo.src }}" alt="{{ photo.alt }}" class="img-responsive" loading="lazy"/>
-              <figcaption>{{ photo.caption }}</figcaption>
-            </figure>
+        {%- for s in sets %}
+        <div class="hl-panel{{ ' on' if loop.first }}" id="hl-{{ s.id }}" role="tabpanel" aria-labelledby="hl-tab-{{ s.id }}">
+          <p class="hl-sub text-center">{{ s.sub }}</p>
+          <div class="hl-scroller-wrap">
+            <button type="button" class="hl-arrow hl-prev" aria-label="Previous photos">&#8249;</button>
+            <div class="hl-scroller" tabindex="0" aria-label="{{ s.label }} photos">
+              {%- set palette = ["#0EA5D9", "#b9a7ff", "#4fb8ac", "#a6e3d9", "#d4c9ff", "#6fd0f0"] %}
+              {%- for n in range(1, s.count + 1) %}
+              {%- set file = s.prefix + ("0" + n if n < 10 else n) + ".jpg" %}
+              {%- set tilts = [-2, 1.5, -1, 2.5, -2.5, 1] %}
+              <a href="/assets/img/highlights/{{ file }}" class="hl-card" data-lightbox style="--bg:{{ palette[(n - 1) % 6] }};--tilt:{{ tilts[(n - 1) % 6] }}deg">
+                <img src="/assets/img/highlights/{{ file }}" alt="{{ s.alt }}" loading="lazy"/>
+              </a>
+              {%- endfor %}
+            </div>
+            <button type="button" class="hl-arrow hl-next" aria-label="Next photos">&#8250;</button>
           </div>
-          {% endfor %}
         </div>
+        {%- endfor %}
         <div class="row">
           <div class="col-xs-12 text-center">
-            <div>
-              <a href="/2026/" class="btn btn-primary-site">Explore the 2026 Archive</a>
-            </div>
+            <a href="/2026/" class="btn btn-primary-site">Explore the 2026 Archive</a>
           </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+<div class="hl-lightbox" id="hl-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden><button type="button" aria-label="Close photo">&times;</button><img alt=""/></div>
+<script>
+(function(){
+  var root=document.getElementById('lgx-highlights-2026');if(!root)return;
+  root.querySelectorAll('.hl-tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      root.querySelectorAll('.hl-tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});
+      root.querySelectorAll('.hl-panel').forEach(function(p){p.classList.toggle('on',p.id===t.getAttribute('aria-controls'))});
+    });
+  });
+  root.querySelectorAll('.hl-scroller-wrap').forEach(function(w){
+    var sc=w.querySelector('.hl-scroller');
+    function by(d){sc.scrollBy({left:d*Math.max(sc.clientWidth*.8,300),behavior:'smooth'})}
+    w.querySelector('.hl-prev').addEventListener('click',function(){by(-1)});
+    w.querySelector('.hl-next').addEventListener('click',function(){by(1)});
+  });
+  var lb=document.getElementById('hl-lightbox'),img=lb.querySelector('img'),closeBtn=lb.querySelector('button'),opener=null;
+  function close(){lb.hidden=true;img.src='';if(opener)opener.focus()}
+  root.addEventListener('click',function(e){
+    var a=e.target.closest('[data-lightbox]');if(!a)return;
+    e.preventDefault();opener=a;img.src=a.href;img.alt=(a.querySelector('img')||{}).alt||'';lb.hidden=false;closeBtn.focus();
+  });
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape')close();
+    if(e.key==='Tab'){e.preventDefault();closeBtn.focus()}
+  });
+  var tabs=[].slice.call(root.querySelectorAll('.hl-tab'));
+  tabs.forEach(function(t,i){
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;
+      if(n<0)return;n=(n+tabs.length)%tabs.length;tabs[n].focus();tabs[n].click();e.preventDefault();
+    });
+  });
+})();
+</script>
 <!--2026 HIGHLIGHTS END-->

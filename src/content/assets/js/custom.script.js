@@ -37,22 +37,22 @@
                 "time": {
                     "Days": {
                         "text": "Days",
-                        "color": "#ff8a00",
+                        "color": "#0EA5D9",
                         "show": true
                     },
                     "Hours": {
                         "text": "Hours",
-                        "color": "#dc4e41",
+                        "color": "#b9a7ff",
                         "show": true
                     },
                     "Minutes": {
                         "text": "Minutes",
-                        "color": "#00b9ff",
+                        "color": "#4fb8ac",
                         "show": true
                     },
                     "Seconds": {
                         "text": "Seconds",
-                        "color": "#42bd41",
+                        "color": "#a6e3d9",
                         "show": true
                     }
                 }

@@ -1,0 +1,300 @@
+---
+title: "Atlanta Cloud + AI Conference 2027 (poster preview)"
+permalink: /poster/
+---
+{%- set dates = "April 24, 2027" -%}
+{%- set city = "Marietta, GA" -%}
+{%- set stats = [
+  { n: 300, label: "Attendees",          photo: "conference-2026-01.jpg", color: "c1", tilt: -3 },
+  { n: 30,  label: "Speakers",           photo: "conference-2026-03.jpg", color: "c2", tilt: 2 },
+  { n: 6,   label: "Workshops",          photo: "conference-2026-05.jpg", color: "c3", tilt: -2 },
+  { n: 20,  label: "Community Partners", photo: "conference-2026-02.jpg", color: "c1", tilt: 3 }
+] -%}
+{%- set logosA = ["improving-logo.png","FCS-logo.png","assurant-logo.svg","FEQ-Logo.png","microsoft-logo.png","slalom-logo.png","epam-logo.png","tyler-logo.png"] -%}
+{%- set logosB = ["atmosera-logo.png","macstadium-logo.png","pilot-logo.png","Greystone_Logo.png","kssu-ccse-logo.png","cybermedics-logo.png","scrumsimple-logo.png","totalwellness-logo.png"] -%}
+{%- set speakers = {
+  cloud: [
+    { name: "[Speaker Name]", role: "[Role]", company: "[Company]", topic: "[Topic]", returning: true,  photo: "conference-2026-04.jpg" },
+    { name: "[Speaker Name]", role: "[Role]", company: "[Company]", topic: "[Topic]", returning: false, photo: "conference-2026-06.jpg" },
+    { name: "[Speaker Name]", role: "[Role]", company: "[Company]", topic: "[Topic]", returning: false, photo: "conference-2026-07.jpg" }
+  ],
+  ai: [
+    { name: "[Speaker Name]", role: "[Role]", company: "[Company]", topic: "[Topic]", returning: false, photo: "conference-2026-03.jpg" },
+    { name: "[Speaker Name]", role: "[Role]", company: "[Company]", topic: "[Topic]", returning: true,  photo: "conference-2026-05.jpg" },
+    { name: "[Speaker Name]", role: "[Role]", company: "[Company]", topic: "[Topic]", returning: false, photo: "conference-2026-02.jpg" }
+  ],
+  devops: [
+    { name: "[Speaker Name]", role: "[Role]", company: "[Company]", topic: "[Topic]", returning: true,  photo: "conference-2026-01.jpg" },
+    { name: "[Speaker Name]", role: "[Role]", company: "[Company]", topic: "[Topic]", returning: false, photo: "conference-2026-04.jpg" },
+    { name: "[Speaker Name]", role: "[Role]", company: "[Company]", topic: "[Topic]", returning: false, photo: "conference-2026-06.jpg" }
+  ]
+} -%}
+{%- set tabs = [["cloud","Cloud"],["ai","AI"],["devops","DevOps"]] -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ title }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#d9822b;--c2:#ffd23f;--c3:#2ec4b6;--ink:#000;--paper:#fff;--b:4px solid #fff;--shadow:8px 8px 0 #fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font:400 17px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden;padding-bottom:90px}
+h1,h2,h3,.display{font-family:Unbounded,Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:1.02;margin:0}
+section{padding:80px 20px;position:relative}
+.wrap{max-width:1200px;margin:0 auto}
+h2.title{font-size:clamp(30px,5vw,60px);margin-bottom:40px}
+h2.title span{background:var(--c2);color:#000;padding:0 .2em;display:inline-block;transform:rotate(-1.5deg)}
+.ph{font:600 11px/1 Inter;letter-spacing:.08em;text-transform:uppercase;background:#000;color:#fff;padding:3px 6px;border:2px dashed currentColor;display:inline-block}
+
+/* hero */
+.hero{padding:70px 20px 40px;text-align:center}
+.hero h1{font-size:clamp(34px,8vw,104px)}
+.hero h1 em{font-style:normal;color:var(--c1)}
+.hero p{font-size:20px;max-width:640px;margin:24px auto 0}
+
+.live{display:inline-flex;align-items:center;gap:12px;background:var(--c3);color:#000;border:4px solid #fff;box-shadow:6px 6px 0 var(--c1);padding:10px 18px;margin-bottom:28px;transform:rotate(-2deg);font:900 14px Unbounded;text-transform:uppercase}
+.live i{width:14px;height:14px;border-radius:50%;background:#e11;border:2px solid #000;animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(238,17,17,.8)}100%{box-shadow:0 0 0 14px rgba(238,17,17,0)}}
+/* marquee base */
+.marquee{overflow:hidden}
+.track{display:flex;width:max-content;animation:scroll var(--dur,30s) linear infinite}
+.track.rev{animation-direction:reverse}
+.marquee:hover .track{animation-play-state:paused}
+.group{display:flex;flex:none}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 1 ribbon */
+.ribbon{background:var(--c1);color:#000;border-block:var(--b);border-color:#000;transform:rotate(-2deg);margin:30px -5vw;padding:14px 0;box-shadow:0 8px 0 var(--c2)}
+.ribbon .track{--dur:30s}
+.ribbon span{font:900 clamp(22px,3.5vw,40px)/1 Unbounded;text-transform:uppercase;white-space:nowrap;padding-right:.6em}
+
+/* 2 stats */
+.stats{padding-inline:0}
+.stats .marquee{padding:30px 0 50px}
+.stats .track{--dur:40s}
+.card{flex:none;width:290px;height:360px;margin-right:32px;border:var(--b);border-color:#000;box-shadow:8px 8px 0 #fff;padding:16px;display:flex;flex-direction:column;color:#000;transform:rotate(var(--tilt))}
+.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}
+.card img{width:100%;height:170px;object-fit:cover;filter:grayscale(1) contrast(1.1);border:3px solid #000}
+.card .num{font:900 64px/1 Unbounded;margin-top:14px}
+.card .lbl{font:800 16px/1.2 Unbounded;text-transform:uppercase;margin-top:6px}
+.card .ph{align-self:flex-start;margin-top:auto}
+
+/* 3 speakers */
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.tab{font:800 15px Unbounded;text-transform:uppercase;background:#000;color:#fff;border:var(--b);padding:12px 22px;cursor:pointer;box-shadow:4px 4px 0 #fff}
+.tab[aria-selected=true]{background:var(--c3);color:#000;transform:translate(2px,2px);box-shadow:2px 2px 0 #fff}
+.panel{display:none;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:32px}
+.panel.on{display:grid}
+.sp{background:#fff;color:#000;border:var(--b);border-color:#000;box-shadow:8px 8px 0 var(--c1);position:relative}
+.sp:nth-child(odd){transform:rotate(-1.2deg)}.sp:nth-child(even){transform:rotate(1.2deg)}
+.sp img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1);display:block;border-bottom:4px solid #000}
+.sp div{padding:16px}
+.sp h3{font-size:19px;margin-bottom:4px}
+.tag{display:inline-block;background:var(--c2);border:2px solid #000;padding:2px 10px;font-weight:600;font-size:13px;margin-top:10px}
+.badge{position:absolute;top:12px;right:-10px;background:var(--c3);border:3px solid #000;font:800 11px Unbounded;text-transform:uppercase;padding:6px 10px;transform:rotate(4deg)}
+
+/* 4 workshops */
+.ws{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px}
+.wk{background:var(--c2);color:#000;border:4px solid #000;box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;gap:10px}
+.wk:nth-child(2){background:var(--c3)}.wk:nth-child(3){background:var(--c1)}
+.wk h3{font-size:22px}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta span{border:2px solid #000;background:#fff;padding:2px 10px;font-weight:600;font-size:13px}
+.btn{display:inline-block;margin-top:auto;font:800 14px Unbounded;text-transform:uppercase;background:#000;color:#fff;padding:14px 20px;text-decoration:none;border:3px solid #000;box-shadow:4px 4px 0 #fff;text-align:center}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #fff}
+
+/* 5 partners */
+.logos .track{--dur:40s}
+.logos .marquee{margin-bottom:24px}
+.tile{flex:none;width:200px;height:100px;margin-right:24px;background:#fff;border:4px solid #fff;display:flex;align-items:center;justify-content:center;padding:14px;box-shadow:6px 6px 0 var(--c1)}
+.tile img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* 6 testimonials */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px}
+.q{color:#000;border:4px solid #000;box-shadow:var(--shadow);padding:28px}
+.q:nth-child(1){background:var(--c1);transform:rotate(-2deg)}
+.q:nth-child(2){background:var(--c2);transform:rotate(1.5deg)}
+.q:nth-child(3){background:var(--c3);transform:rotate(-1deg)}
+.q p{font:600 20px/1.35 Inter;margin:0 0 16px}
+.q footer{font-weight:600;font-size:14px}
+
+/* 7 sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--c2);color:#000;border-top:4px solid #000;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 56px 12px 16px}
+.bar b{font:900 16px Unbounded;text-transform:uppercase}
+.bar .btn{margin:0;padding:10px 16px}
+.bar button{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;font:900 18px Inter;background:#000;color:#fff;border:0;cursor:pointer}
+.bar[hidden]{display:none}
+
+/* mobile: swipeable stat cards */
+@media(max-width:700px){
+  .stats .marquee{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-inline:20px}
+  .stats .track{animation:none;width:max-content}
+  .stats .group+.group{display:none}
+  .card{scroll-snap-align:center}
+  section{padding:56px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .track,.live i{animation:none!important}
+  .marquee{overflow-x:auto}
+  .group+.group{display:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="live" role="status"><i aria-hidden="true"></i><span>Live {{ dates }}</span></div>
+  <h1>Atlanta <em>Cloud + AI</em> Conference</h1>
+  <p>{{ dates }} · Kennesaw State University, {{ city }}</p>
+</header>
+
+<!-- 1. TEXT RIBBON -->
+<div class="ribbon marquee" aria-hidden="true">
+  <div class="track">
+    {%- for g in [1,2] -%}
+    <div class="group">{% for i in range(0, 6) %}<span>{{ dates }} • {{ city }} •</span>{% endfor %}</div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<!-- 2. STAT CARDS -->
+<section class="stats">
+  <div class="wrap"><h2 class="title"><span>By the numbers</span></h2></div>
+  <div class="marquee">
+    <div class="track">
+      {%- for g in [1,2] -%}
+      <div class="group"{% if g == 2 %} aria-hidden="true"{% endif %}>
+        {%- for r in [1,2] -%}{%- for s in stats %}
+        <div class="card {{ s.color }}" style="--tilt:{{ s.tilt }}deg">
+          <img src="/assets/img/highlights/{{ s.photo }}" alt="" loading="lazy">
+          <div class="num"><span data-count="{{ s.n }}">{{ s.n }}</span>+</div>
+          <div class="lbl">{{ s.label }}</div>
+          <span class="ph">Placeholder number</span>
+        </div>
+        {%- endfor -%}{%- endfor -%}
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<!-- 3. SPEAKERS -->
+<section id="speakers">
+  <div class="wrap">
+    <h2 class="title"><span>Speakers</span></h2>
+    <div class="tabs" role="tablist">
+      {%- for t in tabs %}
+      <button class="tab" role="tab" id="tab-{{ t[0] }}" aria-controls="p-{{ t[0] }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ t[1] }}</button>
+      {%- endfor %}
+    </div>
+    {%- for t in tabs %}
+    <div class="panel{{ ' on' if loop.first }}" id="p-{{ t[0] }}" role="tabpanel" aria-labelledby="tab-{{ t[0] }}">
+      {%- for s in speakers[t[0]] %}
+      <article class="sp">
+        {%- if s.returning %}<span class="badge">Returning speaker</span>{% endif %}
+        <img src="/assets/img/highlights/{{ s.photo }}" alt="" loading="lazy">
+        <div>
+          <h3>{{ s.name }}</h3>
+          <div>{{ s.role }}, {{ s.company }}</div>
+          <span class="tag">{{ s.topic }}</span>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+    <p><span class="ph">Placeholder speakers. Replace with confirmed speakers from Sessionize.</span></p>
+  </div>
+</section>
+
+<!-- 4. WORKSHOPS -->
+<section id="workshops">
+  <div class="wrap">
+    <h2 class="title"><span>Workshops</span></h2>
+    <div class="ws">
+      {%- for w in [["[Workshop Title]","Beginner","2 hours","30 seats"],["[Workshop Title]","Intermediate","3 hours","25 seats"],["[Workshop Title]","Advanced","4 hours","20 seats"]] %}
+      <article class="wk">
+        <span class="ph">Placeholder</span>
+        <h3>{{ w[0] }}</h3>
+        <div>Instructor: [Instructor Name]</div>
+        <div class="meta"><span>{{ w[1] }}</span><span>{{ w[2] }}</span><span>{{ w[3] }}</span></div>
+        <a class="btn" href="#">Save my spot</a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. COMMUNITY PARTNERS -->
+<section class="logos" id="partners" style="padding-inline:0">
+  <div class="wrap"><h2 class="title"><span>Community partners</span></h2></div>
+  {%- for row in [logosA, logosB] %}
+  <div class="marquee">
+    <div class="track{{ ' rev' if loop.index == 2 }}">
+      {%- for g in [1,2] -%}
+      <div class="group"{% if g == 2 %} aria-hidden="true"{% endif %}>
+        {%- for r in [1,2] -%}{%- for l in row %}<div class="tile"><img src="/assets/img/sponsors/{{ l }}" alt="" loading="lazy"></div>{% endfor -%}{%- endfor -%}
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+  {%- endfor %}
+</section>
+
+<!-- 6. TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <h2 class="title"><span>What people say</span></h2>
+    <div class="quotes">
+      {%- for i in [1,2,3] %}
+      <blockquote class="q" style="margin-inline:0">
+        <span class="ph">Placeholder quote</span>
+        <p>“[Testimonial text goes here.]”</p>
+        <footer>[Name], [Role], [Company]</footer>
+      </blockquote>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 7. STICKY BAR -->
+<div class="bar" id="bar" role="region" aria-label="Ticket offer">
+  <b>[Ticket offer, e.g. Early bird: $[price] until [date]]</b>
+  <a class="btn" href="#">Get tickets</a>
+  <button type="button" id="barclose" aria-label="Close ticket offer">×</button>
+</div>
+
+<script>
+// tabs
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===t.getAttribute('aria-controls'))});
+  });
+});
+// close bar
+document.getElementById('barclose').addEventListener('click',function(){
+  document.getElementById('bar').hidden=true;document.body.style.paddingBottom=0;
+});
+// count-up on first appearance
+(function(){
+  var els=document.querySelectorAll('[data-count]');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;io.unobserve(e.target);
+      var el=e.target,end=+el.dataset.count,t0=performance.now();
+      (function step(t){var p=Math.min((t-t0)/1200,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0);
+    });
+  },{threshold:.4});
+  els.forEach(function(el){el.textContent=0;io.observe(el)});
+})();
+</script>
+</body>
+</html>

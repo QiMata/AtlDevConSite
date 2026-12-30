@@ -1,5 +1,5 @@
 <section>
-  <div id="lgx-map" class="lgx-map bg-devcon">
+  <div id="lgx-map" class="lgx-map map-light">
     <div class="lgx-inner">
       <div class="container">
         <div class="row">
@@ -19,7 +19,9 @@
           <div class="col-xs-12">
             <h3 class="center">{{ site.location.name }}</h3>
             <p class="center text-center">{{ site.location.address.street }}, {{ site.location.address.city }}, {{ site.location.address.state }} {{ site.location.address.postalCode }}</p>
-            <iframe src="https://maps.google.com/maps?q=1100+South+Marietta+Pkwy,+Marietta,+GA+30060&output=embed" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <p class="center text-center map-when">Saturday, April 24, 2027</p>
+            <p class="center text-center map-tip">Can&rsquo;t find it in your map app? Search <strong>1100 South Marietta Pkwy, Marietta, GA 30060</strong> (the main campus address), then head to Building Q. <a href="{{ site.location.address.googleMapUrl }}" target="_blank" rel="noopener">Open in Google Maps</a></p>
+            <iframe title="Map to Kennesaw State University Marietta Campus, Building Q" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s840+Polytechnic+Lane,+Marietta,+GA+30060!6i17" width="100%" height="450" style="border:0;" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
           <!--//col-->
         </div>
