@@ -565,3 +565,9 @@ a[href$="sessionize.com/"],a[href$="sessionize.com/"] span,a[href$="sessionize.c
 .quote-card figcaption span{font-size:14px;opacity:.7}
 .quote-sample{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border:1px dashed currentColor;padding:2px 8px}
 @media(max-width:991px){.quotes-grid{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}.quotes-title{font-size:36px}}
+/* cancel the theme's decorative blockquote styling inside quote cards */
+#quotes .quote-card blockquote{background:none;border:0;border-radius:0;padding:0;margin:0 0 28px;font-style:normal;color:inherit;overflow:visible}
+#quotes .quote-card blockquote::before,#quotes .quote-card blockquote::after{content:none}
+/* keep cards centred however many quotes there are */
+#quotes .quotes-grid{display:flex;flex-wrap:wrap;justify-content:center;max-width:none}
+#quotes .quote-card{flex:0 1 360px}
