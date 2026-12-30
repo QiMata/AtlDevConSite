@@ -1,0 +1,28 @@
+<!--WHAT PEOPLE ARE SAYING-->
+{#- Placeholder quotes. Replace with real, approved ones and delete "sample: true" to remove the tag. #}
+{%- set quotes = [
+  { text: "I came for one talk and stayed all day. I left with practical ideas I could try with my team on Monday.", name: "Jordan T.", role: "Software Engineer, Sample Company", sample: true },
+  { text: "Real conversations about AI and cloud, without the hype. The hallway chats alone were worth the trip.", name: "Priya K.", role: "Engineering Manager, Sample Company", sample: true },
+  { text: "A welcoming community with sharp speakers. It was easy to meet people, ask questions and learn something new. I am already planning to come back.", name: "Marcus L.", role: "Cloud Architect, Sample Company", sample: true }
+] %}
+<section>
+  <div id="quotes" class="quotes">
+    <div class="container">
+      <div class="text-center">
+        <p class="quotes-eyebrow">The talk around town</p>
+        <h2 class="quotes-title">What People Are Saying</h2>
+        <p class="quotes-sub">Engineers, leaders, and teams who have joined us, in their own words.</p>
+      </div>
+      <div class="quotes-grid">
+        {%- for q in quotes %}
+        <figure class="quote-card">
+          {%- if q.sample %}<span class="quote-sample">Sample</span>{% endif %}
+          <blockquote>{{ q.text }}</blockquote>
+          <figcaption><strong>{{ q.name }}</strong><span>{{ q.role }}</span></figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+<!--WHAT PEOPLE ARE SAYING END-->

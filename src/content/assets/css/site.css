@@ -548,3 +548,20 @@ a[href$="sessionize.com/"],a[href$="sessionize.com/"] span,a[href$="sessionize.c
   .partner-tile{flex:0 0 220px;width:220px;height:220px;scroll-snap-align:center}
   .partner-row::after{content:"";flex:0 0 1px}
 }
+
+/* What people are saying */
+.quotes{background:#ececef;padding:70px 0 90px}
+.quotes-eyebrow{display:inline-block;background:#b9a7ff;color:#15112F;font-weight:700;text-transform:uppercase;padding:8px 22px;margin:0 0 16px}
+.quotes-title{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:52px;color:#15112F;margin:0 0 14px}
+.quotes-sub{font-size:18px;color:#44505f;margin:0}
+.quotes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px}
+.quote-card{position:relative;display:flex;flex-direction:column;margin:0;padding:52px 34px 30px;background:#fff;color:#15112F;border:2px solid #15112F;box-shadow:10px 10px 0 #15112F;transform:rotate(-2deg)}
+.quote-card:nth-child(1){background:#a6e3d9}
+.quote-card:nth-child(2){background:#b9a7ff;transform:rotate(2deg)}
+.quote-card::before{content:"\201C";position:absolute;top:-42px;left:24px;font:700 110px/1 Georgia,serif;color:#0EA5D9}
+.quote-card blockquote{flex:1;margin:0 0 28px;padding:0;border:0;font-size:18px;line-height:1.6}
+.quote-card figcaption{border-top:2px solid rgba(21,17,47,.18);padding-top:20px}
+.quote-card figcaption strong,.quote-card figcaption span{display:block}
+.quote-card figcaption span{font-size:14px;opacity:.7}
+.quote-sample{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border:1px dashed currentColor;padding:2px 8px}
+@media(max-width:991px){.quotes-grid{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}.quotes-title{font-size:36px}}
