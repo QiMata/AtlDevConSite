@@ -571,3 +571,7 @@ a[href$="sessionize.com/"],a[href$="sessionize.com/"] span,a[href$="sessionize.c
 /* keep cards centred however many quotes there are */
 #quotes .quotes-grid{display:flex;flex-wrap:wrap;justify-content:center;max-width:none}
 #quotes .quote-card{flex:0 1 360px}
+
+/* keep the fixed header from covering a section reached from the mobile menu */
+@media(max-width:767px){#lgx-map,#lgx-highlights-2026{scroll-margin-top:60px}}
+.stat-period{text-align:center;margin:0 0 44px;font-size:1.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#15112F}

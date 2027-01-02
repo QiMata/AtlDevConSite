@@ -8,6 +8,7 @@
 <!--STATS CARDS-->
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
 <section class="stat-cards" aria-label="Conference by the numbers">
+  <p class="stat-period">Over 5 years of the conference</p>
   <div class="stat-row">
     {%- for s in stats %}
     <div class="stat-card{% if s.color %} stat-color{% endif %}" style="--bg:{{ s.bg }};--sh:{{ s.shadow }};--ink:{{ s.ink }};--tilt:{{ s.tilt }}deg">

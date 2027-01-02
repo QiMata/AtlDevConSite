@@ -113,6 +113,11 @@
          ===  SMOOTH SCROLL - REQUIRES JQUERY EASING PLUGIN
          ========================================================================== */
 
+        // Close the mobile menu after a link is tapped.
+        $( '.lgx-nav a' ).on( 'click', function() {
+            $( '.navbar-collapse.in' ).collapse('hide');
+        } );
+
         $( 'a.lgx-scroll' ).on( 'click', function(event) {
             var $anchor = $(this);
             var topTo   = $( $anchor.attr('href') ).offset().top;

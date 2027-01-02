@@ -8,7 +8,7 @@ All attendees, speakers, sponsors and volunteers at our conference     are requi
  
 ## Need Help?
 
-You can contact us at AtlDev@georgiadevelopers.org with any questions or concerns.
+You can contact us at [{{ site.contactEmail }}](mailto:{{ site.contactEmail }}) with any questions or concerns.
 
 
 ## The Quick Version
