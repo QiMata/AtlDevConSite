@@ -1,4 +1,4 @@
-Sitemap: https://www.atlantacloudconference.com/sitemap.xml
+Sitemap: https://atlcloudconf.com/sitemap.xml
 
 User-agent: *
 Disallow:
